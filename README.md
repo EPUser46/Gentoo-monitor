@@ -20,13 +20,14 @@ Scanner is able to get a list of directory sizes given a filesystem directory
 * When getting dir sizes, no way for os module to access sizes of dir's that it doesn't have permission to -> dir size readings may be an underestimate
 * Counts logical file sizes (may differ from disk space reported by du)
 * may follow into mounted filesystems (don't recursively scan / yet)
-* can take a long time for large directory trees
+* streamlit reruns script on every interaction, can rerun scans (inefficient) 
+* Recursive implementation of list_directory can take a long time for large directory trees
 
 
 ### App
 Dashboard data visualizer
 
-Python modules used: streamlit, pandas, pathlib
+Python modules used: streamlit, pandas, pathlib, plotly express
 
 Creates:
 * Columns to display disk usage
@@ -36,7 +37,11 @@ Creates:
 * Bar-chart for directory sizes
 * Button to save a snapshot of disk usage
 * Line-chart to view disk usage over time
+* Treemap of home directory
 
 
 ### History
+Python modules used: SQLite
+
+
 Saves snapshots of disk usage

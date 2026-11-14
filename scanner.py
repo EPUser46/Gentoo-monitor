@@ -64,6 +64,7 @@ def get_directory_size(path: Path) -> int:
 
 #list_directory shows individual files in directory
 # return a dictionary with 4 pieces of data for each entry: [name, path, type, size]
+# recursively calculates size of subdirs
 def list_directory(path: Path) -> list[dict]:
     results = []
 

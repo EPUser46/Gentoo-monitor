@@ -57,6 +57,17 @@ current_path = st.session_state.current_path
 
 st.write(f"Current directory: {current_path} ")
 
+# sets up caching!
+# '@st.cache_data' allows function to remember results
+# -> this needs to identify func args to determine whether it has already cached a result
+# 'ttl' -> "time to live", cache results expire after 60sec
+# cached_list_directory takes in a path, returns Path object (pathlib.Path objects are hashable)
+# Note: can be common to convert objects to strings and back for this case for easy hash usage,
+# but not needed here.
+@st.cache_data(ttl=60)
+def cached_list_directory(path: Path):
+    return list_directory(path)
+
 # navigate to parent directory
 if current_path != Path.home():
     if st.button("Back"):
@@ -65,7 +76,7 @@ if current_path != Path.home():
 
 # scan current directory
 with st.spinner("Scanning directory..."):
-    entries = list_directory(current_path)
+    entries = cached_list_directory(current_path)
 
 # display all dir sizes
 data = [
@@ -97,6 +108,11 @@ for entry in entries:
             st.session_state.current_path = Path(entry["path"])
             st.rerun()
 
+# Refresh Button:
+# cached results can become outdated.
+if st.button("Refresh Directory"):
+    cached_list_directory.clear()
+    st.rerun()
 
 
 ## Disk History ##
