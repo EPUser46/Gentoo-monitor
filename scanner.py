@@ -1,0 +1,42 @@
+# scanner: Retrieve system information from laptop
+
+# python's stdlib shell utilities module
+import shutil
+
+# get_disk_usage takes in a filesystem path (default is Linux root fs)
+# and retrieves 3 measurements (total, used, free) of disk usage (byte-count) from 
+# the fs containing that path from the os
+def get_disk_usage(path="/"):
+    usage = shutil.disk_usage(path)
+
+    return {
+        "total": usage.total,
+        "used": usage.used,
+        "free": usage.free
+    }
+
+# bytes_to_gib converts byte value to GiB (Same as Linux's 'df -h')
+# 1 GiB = 1024^3 bytes
+def bytes_to_gib(bytes_count):
+    return bytes_count / (1024 ** 3)
+
+# percentage_used takes in 2 numbers (used, total) and calculates the
+# percentage used
+def percentage_used(used, total):
+    if total == 0:
+        return 0.0
+    return (used / total) * 100
+
+
+if __name__ == "__main__":
+    disk = get_disk_usage("/")
+
+    total = bytes_to_gib(disk["total"])
+    used = bytes_to_gib(disk["used"])
+    free = bytes_to_gib(disk["free"])
+    percentage = percentage_used(used, total)
+
+    print(f"Total: {total:1f} GiB")
+    print(f"Used: {used:.1f} GiB")
+    print(f"Available: {free:.1f} GiB")
+    print(f"Usage: {percentage:.1f}%")
