@@ -7,6 +7,9 @@ from pathlib import Path
 # pandas is python library for data manipulation/analysis/cleaning
 import pandas as pd
 
+# Using plotly express, a python data visualization library, to build a treemap
+import plotly.express as px
+
 # connect data reading to dashboard
 from scanner import get_disk_usage, bytes_to_gib, percentage_used, list_directory
 
@@ -16,6 +19,10 @@ from history import initialize_database, save_snapshot, get_snapshots
 # Set page title
 st.set_page_config(page_title="Gentoo System Monitor", layout="wide")
 st.title("Gentoo System Monitor!")
+
+
+
+## Disk Usage ##
 
 disk = get_disk_usage("/")
 
@@ -35,6 +42,10 @@ col3.metric("Available Storage", f"{free:.1f} GiB")
 # creates progress bar
 st.progress(min(percentage / 100, 1.0))
 st.write(f"Disk usage: {percentage:.1f}%")
+
+
+
+## Directory Usage ##
 
 # Initial: set start from my home directory
 if "current_path" not in st.session_state:
@@ -65,10 +76,10 @@ data = [
     } for entry in entries
 ]
 
-df = pd.DataFrame(data)
+df_directories = pd.DataFrame(data)
 
-if not df.empty:
-    st.bar_chart(df, x="Name", y="Size (GiB)")
+if not df_directories.empty:
+    st.bar_chart(df_directories, x="Name", y="Size (GiB)")
 else:
     st.info("Directory was empty/couldn't be scanned.")
 
@@ -87,7 +98,12 @@ for entry in entries:
             st.rerun()
 
 
-# set up disk history with dashboard
+
+## Disk History ##
+
+
+#Set up disk history with dashboard
+
 st.subheader("Disk Usage History:")
 
 initialize_database()
@@ -101,18 +117,45 @@ if st.button("Save current Snapshot"):
 # if there are snapshots, set up line chart
 snapshots = get_snapshots()
 if snapshots:
-    df = pd.DataFrame(
+    df_history = pd.DataFrame(
         snapshots,
         columns=["Timestamp", "Used", "Total", "Free"]
     )
 
-    df["Timestamp"] = pd.to_datetime(df["Timestamp"], utc=True)
-    df["Used (GiB)"] = df["Used"].apply(bytes_to_gib)
+    df_history["Timestamp"] = pd.to_datetime(df_history["Timestamp"], utc=True)
+    df_history["Used (GiB)"] = df_history["Used"].apply(bytes_to_gib)
 
     st.line_chart(
-        df,
+        df_history,
         x="Timestamp",
         y="Used (GiB)"
     )
 else:
     st.info("No snapshots saved yet.")
+
+
+
+## Disk Usage Treemap ##
+
+entries = list_directory(current_path)
+st.subheader("Disk Usage Treemap")
+
+if entries:
+    df_treemap = pd.DataFrame([
+        {
+            "Name": entry["name"],
+            "Size": entry["size"]
+        }
+        for entry in entries
+    ])
+
+    fig = px.treemap(
+        df_treemap,
+        path=["Name"],
+        values="Size",
+        title=f"Storage Usage: {current_path}"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+else:
+    st.info("No files/folder to display.")
