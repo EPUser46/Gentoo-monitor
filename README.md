@@ -1,3 +1,36 @@
 # Gentoo Disk Monitor
 
 The purpose of this project is for me to achieve a greater understanding of my own computer. It is exploratory and born out of my own amusement.
+
+## Components:
+
+### Scanner
+Retrieves information from my OS
+
+Python modules used: shutil, os, and pathlib 
+
+**Disk usage:**
+Scanner is able to get disk usage from a given filesystem path
+
+**Directory sizes:**
+Scanner is able to get a list of directory sizes given a filesystem directory
+
+
+*Areas of Interest*:
+* When getting dir sizes, no way for os module to access sizes of dir's that it doesn't have permission to -> dir size readings may be an underestimate
+* Counts logical file sizes (may differ from disk space reported by du)
+* may follow into mounted filesystems (don't recursively scan / yet)
+* can take a long time for large directory trees
+
+
+### App
+Dashboard data visualizer
+
+Python modules used: streamlit, pandas, pathlib
+
+Creates:
+* Columns to display disk usage
+* Progress bar to display
+* At start, auto scans home directory
+* Buttons to scan ("Open") into subdirectories
+* Bar-chart for directory sizes
