@@ -1,0 +1,15 @@
+# What to ignore:
+
+# Python virtual environment
+.venv/
+
+# Python-generated files (bytecode)
+__pycache__/
+*.pyc
+
+# Steamlit's secrets configuration file
+.streamlit/secrets.toml
+
+# Database files
+*.db
+*.sqlite3
