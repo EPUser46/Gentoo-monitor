@@ -34,3 +34,9 @@ Creates:
 * At start, auto scans home directory
 * Buttons to scan ("Open") into subdirectories
 * Bar-chart for directory sizes
+* Button to save a snapshot of disk usage
+* Line-chart to view disk usage over time
+
+
+### History
+Saves snapshots of disk usage

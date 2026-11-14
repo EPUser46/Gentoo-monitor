@@ -1,13 +1,17 @@
 # app: display measurements in browser
 
-# using Streamlit
+# using Streamlit to build dashboard
 import streamlit as st
 
 from pathlib import Path
 # pandas is python library for data manipulation/analysis/cleaning
 import pandas as pd
 
+# connect data reading to dashboard
 from scanner import get_disk_usage, bytes_to_gib, percentage_used, list_directory
+
+# connect history to dashboard
+from history import initialize_database, save_snapshot, get_snapshots
 
 # Set page title
 st.set_page_config(page_title="Gentoo System Monitor", layout="wide")
@@ -81,3 +85,34 @@ for entry in entries:
         if col3.button("Open", key=entry["path"]):
             st.session_state.current_path = Path(entry["path"])
             st.rerun()
+
+
+# set up disk history with dashboard
+st.subheader("Disk Usage History:")
+
+initialize_database()
+
+# use button: Streamlit reruns app when user interacts w/ a widget
+# make snapshot saving explicit
+if st.button("Save current Snapshot"):
+    save_snapshot(disk["used"], disk["total"], disk["free"])
+    st.success("Saved Snapshot!")
+
+# if there are snapshots, set up line chart
+snapshots = get_snapshots()
+if snapshots:
+    df = pd.DataFrame(
+        snapshots,
+        columns=["Timestamp", "Used", "Total", "Free"]
+    )
+
+    df["Timestamp"] = pd.to_datetime(df["Timestamp"], utc=True)
+    df["Used (GiB)"] = df["Used"].apply(bytes_to_gib)
+
+    st.line_chart(
+        df,
+        x="Timestamp",
+        y="Used (GiB)"
+    )
+else:
+    st.info("No snapshots saved yet.")
