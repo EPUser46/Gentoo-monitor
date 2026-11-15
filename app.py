@@ -65,7 +65,7 @@ st.write(f"Current directory: {current_path} ")
 # Note: can be common to convert objects to strings and back for this case for easy hash usage,
 # but not needed here.
 @st.cache_data(ttl=60)
-def cached_list_directory(path: Path):
+def cached_list_directory(path: Path) -> tuple[list[dict], list[str]]:
     return list_directory(path)
 
 # navigate to parent directory
@@ -76,7 +76,16 @@ if current_path != Path.home():
 
 # scan current directory
 with st.spinner("Scanning directory..."):
-    entries = cached_list_directory(current_path)
+    entries, errors = cached_list_directory(current_path)
+
+if errors:
+    st.warning(f"Scan incomplete: {len(errors)} error(s) encountered.")
+
+    with st.expander("View scanning errors"):
+        for error in errors:
+            st.write(f"- {error}")
+else:
+    st.success("Directory scanned successfully; No errors found!")
 
 # display all dir sizes
 data = [
@@ -153,7 +162,7 @@ else:
 
 ## Disk Usage Treemap ##
 
-entries = list_directory(current_path)
+entries, errors = cached_list_directory(current_path)
 st.subheader("Disk Usage Treemap")
 
 if entries:

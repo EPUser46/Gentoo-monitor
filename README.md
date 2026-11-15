@@ -10,18 +10,17 @@ Retrieves information from my OS
 Python modules used: shutil, os, and pathlib 
 
 **Disk usage:**
-Scanner is able to get disk usage from a given filesystem path
+Scanner is able to get disk usage from a given filesystem path.
 
 **Directory sizes:**
-Scanner is able to get a list of directory sizes given a filesystem directory
+Scanner is able to get a list of directory sizes given a filesystem directory.
+Added caching and recursion for efficiency.
 
 
 *Areas of Interest*:
 * When getting dir sizes, no way for os module to access sizes of dir's that it doesn't have permission to -> dir size readings may be an underestimate
 * Counts logical file sizes (may differ from disk space reported by du)
 * may follow into mounted filesystems (don't recursively scan / yet)
-* streamlit reruns script on every interaction, can rerun scans (inefficient) 
-* Recursive implementation of list_directory can take a long time for large directory trees
 
 
 ### App
