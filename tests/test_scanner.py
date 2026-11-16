@@ -1,4 +1,4 @@
-from scanner import bytes_to_gib, percentage_used, get_directory_size, list_directory
+from scanner import bytes_to_gib, percentage_used, get_directory_size, list_directory, walk_files
 
 import os
 
@@ -103,3 +103,21 @@ def test_scan_permission_error(tmp_path, monkeypatch):
     assert size == 0
     assert len(errors) == 1
     assert "Permission denied" in errors[0]
+
+def test_walk_files(tmp_path):
+    folder = tmp_path / "nested"
+    folder.mkdir()
+
+    (tmp_path / "first.txt").write_bytes(b"meow")
+    (folder / "second.txt").write_bytes(b"hello")
+
+    errors = []
+    files = list(walk_files(tmp_path, errors))
+
+    assert errors == []
+    assert len(files) == 2
+
+    by_name = {file["name"]: file for file in files}
+
+    assert by_name["first.txt"]["size"] == 4
+    assert by_name["second.txt"]["size"] == 5

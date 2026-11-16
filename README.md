@@ -16,6 +16,10 @@ Scanner is able to get disk usage from a given filesystem path.
 Scanner is able to get a list of directory sizes given a filesystem directory.
 Added caching and recursion for efficiency.
 
+Also is able to find n largest files from a given directory.
+
+Refactored directory traversal to be more efficient.
+
 
 *Areas of Interest*:
 * When getting dir sizes, no way for os module to access sizes of dir's that it doesn't have permission to -> dir size readings may be an underestimate
@@ -45,9 +49,14 @@ Python modules used: SQLite
 
 Saves snapshots of disk usage
 
-
+### CLI
+Cli has the following commands:
+* scan -> lists all files in the given path, with sizes
+* largest --limit -> lists limit number of the largest files in the given path
+* benchmark --runs -> performs runs number of benchmarking tests on the given path
 ### Testing
 Automated tests set up for scanner and history (using pytest monkeypatch)
 
 Github Actions CI Workflow status:
+
 ![Python Tests](https://github.com/EPUser46/Gentoo-monitor/actions/workflows/tests.yml/badge.svg)
