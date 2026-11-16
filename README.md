@@ -44,3 +44,7 @@ Python modules used: SQLite
 
 
 Saves snapshots of disk usage
+
+
+### Testing
+Automated tests set up for scanner and history (using pytest monkeypatch)
