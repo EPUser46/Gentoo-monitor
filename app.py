@@ -14,7 +14,10 @@ import plotly.express as px
 from scanner import get_disk_usage, bytes_to_gib, percentage_used, list_directory
 
 # connect history to dashboard
-from history import initialize_database, save_snapshot, get_snapshots
+from history import (initialize_database, save_snapshot, get_snapshots, 
+                     save_directory_snapshot, get_directory_entries, get_directory_snapshots
+                )
+from growth import compare_snapshots
 
 # Set page title
 st.set_page_config(page_title="Gentoo System Monitor", layout="wide")
@@ -184,3 +187,78 @@ if entries:
     st.plotly_chart(fig, use_container_width=True)
 else:
     st.info("No files/folder to display.")
+
+
+
+##  Directory Growth Comparison  ##
+
+st.subheader("Directory Growth Tracking")
+
+root_path = str(current_path.resolve())
+
+if st.button("Save Directory Snapshot"):
+    entries, errors = list_directory(current_path)
+
+    # Don't save when errors exist
+    if errors: 
+        st.error(
+            f"Scan incomplete: {len(errors)} errors. "
+            "Snapshot couldn't be saved."
+        )
+    else:
+        snapshot_id = save_directory_snapshot(
+            root_path,
+            entries
+        )
+        st.success(f"Saved snapshot #{snapshot_id}")
+
+snapshots = get_directory_snapshots(root_path)
+
+if len(snapshots) >= 2:
+    new_id, new_timestamp = snapshots[0]
+    old_id, old_timestamp = snapshots[1]
+
+    old_entries = get_directory_entries(old_id)
+    new_entries = get_directory_entries(new_id)
+
+    changes = compare_snapshots(
+        old_entries,
+        new_entries
+    )
+
+    df_growth = pd.DataFrame(changes)
+
+    df_growth["Previous (GiB)"] = (
+        df_growth["old_size"] / (1024 ** 3)
+    )
+
+    df_growth["Current (GiB)"] = (
+            df_growth["new_size"] / (1024 ** 3)
+        )
+
+    df_growth["Change (GiB)"] = (
+            df_growth["change"] / (1024 ** 3)
+        )
+
+    st.write(f"Comparing {old_timestamp} to {new_timestamp}")
+
+    st.dataframe(
+        df_growth[
+            [
+                "path",
+                "Previous (GiB)",
+                "Current (GiB)",
+                "Change (GiB)"
+            ]
+        ],
+        hide_index=True
+    )
+
+    st.bar_chart(
+        df_growth,
+        x="path",
+        y="Change (GiB)"
+    )
+
+else:
+    st.info("Save at least two snapshots to compare growth.")

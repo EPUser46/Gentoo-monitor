@@ -46,3 +46,47 @@ def test_snapshot_persists(tmp_path, monkeypatch):
 
     assert len(snapshots) == 1
     assert snapshots[0][1:] == (100, 1000, 900)
+
+
+def test_directory_snapshot_storage(tmp_path, monkeypatch):
+    test_database = tmp_path / "test_history.db"
+
+    monkeypatch.setattr(
+        history,
+        "DATABASE_PATH",
+        test_database
+    )
+
+    history.initialize_database()
+
+    entries = [
+        {
+            "path": "/home/user/Projects",
+            "size": 100
+        },
+        {
+            "path": "/home/user/Downloads",
+            "size": 50
+        }
+    ]
+
+    snapshot_id = history.save_directory_snapshot(
+        "/home/user",
+        entries
+    )
+
+    snapshots = history.get_directory_snapshots(
+        "/home/user"
+    )
+
+    assert len(snapshots) == 1
+    assert snapshots[0][0] == snapshot_id
+
+    stored_entries = history.get_directory_entries(
+        snapshot_id
+    )
+
+    assert stored_entries == {
+        "/home/user/Projects": 100,
+        "/home/user/Downloads": 50
+    }
