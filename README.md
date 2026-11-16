@@ -48,3 +48,6 @@ Saves snapshots of disk usage
 
 ### Testing
 Automated tests set up for scanner and history (using pytest monkeypatch)
+
+Github Actions CI Workflow status:
+![Python Tests](https://github.com/EPUser46/Gentoo-monitor/actions/workflows/tests.yml/badge.svg)
