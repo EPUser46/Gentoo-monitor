@@ -49,6 +49,7 @@ Python modules used: SQLite
 
 Saves snapshots of disk usage
 
+
 ### CLI
 Python modules used: argparse, statistics, time
 
@@ -62,8 +63,12 @@ Cli has the following commands:
 Compares two data snapshots.
 
 
+### Monitor
+Adds support for automated scheduled daily disk usage screenshot collection using cron on my OpenRC-based Gentoo system.
+
+
 ### Testing
-Automated tests set up for scanner, history (using pytest monkeypatch), and growth
+Automated tests set up for scanner, history (using pytest monkeypatch), growth, and monitor
 
 Github Actions CI Workflow status:
 

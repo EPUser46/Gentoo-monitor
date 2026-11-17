@@ -1,4 +1,4 @@
-# scanner: Retrieve system information from laptop
+# Scanner: Retrieve system information from laptop
 
 # python's stdlib shell utilities module
 import shutil

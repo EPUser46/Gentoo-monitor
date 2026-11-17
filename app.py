@@ -1,4 +1,4 @@
-# app: display measurements in browser
+# App: display measurements in browser
 
 # using Streamlit to build dashboard
 import streamlit as st

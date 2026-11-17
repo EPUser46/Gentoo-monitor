@@ -1,4 +1,4 @@
-# growth: compare snapshots (old vs new), analyze data
+# Growth: compare snapshots (old vs new), analyze data
 
 def compare_snapshots(old_entries: dict[str, int], new_entries: dict[str, int]):
     changes = []

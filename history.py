@@ -1,4 +1,4 @@
-# history: Keep track of disk usage over time
+# History: Keep track of disk usage over time
 
 # Use SQLite python module, stores a database with snapshots
 import sqlite3

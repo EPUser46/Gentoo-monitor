@@ -13,3 +13,6 @@ __pycache__/
 # Database files
 *.db
 *.sqlite3
+
+# Log of monitor script output
+*.log
