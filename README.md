@@ -50,12 +50,20 @@ Python modules used: SQLite
 Saves snapshots of disk usage
 
 ### CLI
+Python modules used: argparse, statistics, time
+
 Cli has the following commands:
 * scan -> lists all files in the given path, with sizes
 * largest --limit -> lists limit number of the largest files in the given path
 * benchmark --runs -> performs runs number of benchmarking tests on the given path
+
+
+### Growth
+Compares two data snapshots.
+
+
 ### Testing
-Automated tests set up for scanner and history (using pytest monkeypatch)
+Automated tests set up for scanner, history (using pytest monkeypatch), and growth
 
 Github Actions CI Workflow status:
 
