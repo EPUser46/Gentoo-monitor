@@ -1,7 +1,72 @@
 # Gentoo Disk Monitor
 
+A Python-based filesystem monitoring and disk usage
+visualization tool developed for my Gentoo Linux system.
+
+I started this project to better understand filesystem
+behavior, storage consumption, and the performance of
+recursive directory traversal.
+
 The purpose of this project is for me to achieve a greater understanding of my own computer. It is exploratory and born out of my own amusement.
 
+## Installation
+
+```bash
+git clone https://github.com/EPUser46/Gentoo-monitor.git
+cd Gentoo-monitor
+
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+### Dashboard
+
+```bash
+streamlit run app.py
+```
+
+### Command-Line Interface
+
+Scan a directory:
+
+```bash
+python cli.py scan ~/Documents
+```
+
+Find the 10 largest files:
+
+```bash
+python cli.py largest ~/Documents --limit 10
+```
+
+Benchmark directory traversal:
+
+```bash
+python cli.py benchmark ~/Documents --runs 5
+```
+
+## Project Structure
+
+| File | Purpose |
+|---|---|
+| `scanner.py` | Filesystem traversal and size calculations |
+| `app.py` | Interactive Streamlit dashboard |
+| `cli.py` | Command-line interface and benchmarking |
+| `history.py` | SQLite snapshot storage |
+| `growth.py` | Comparison of historical snapshots |
+| `monitor.py` | Automated disk usage monitoring |
+| `tests/` | Automated tests |
+
+## Testing
+
+```bash
+python -m pytest
+```
+
+## More info:
 ## Components:
 
 ### Scanner
